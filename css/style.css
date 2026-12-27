@@ -150,7 +150,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .doctor-card { position: relative; overflow: hidden; }
 .doctor-card::before {
-  content: ""; position: absolute; inset: 0 0 0 4px; background: var(--color-accent-indigo);
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--color-accent-indigo);
   border-radius: var(--radius) 0 0 var(--radius); z-index: 0; pointer-events: none;
 }
 .doctor-card .doctor-body { position: relative; z-index: 1; }
@@ -200,9 +200,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes pulseRing {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 50%); }
-  70% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-primary) 0%); }
-  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 0%); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 50%, transparent); }
+  70% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-primary) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 0%, transparent); }
 }
 @keyframes pulse {
   0%, 100% { opacity: 1; } 50% { opacity: 0.5; }
@@ -265,7 +265,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .nav-toggle { display: none; width: 40px; height: 40px; background: transparent;
   border: 1px solid var(--color-gray-200); border-radius: var(--radius-sm); cursor: pointer;
-  padding: 0; z-index: 60; display: grid; place-items: center; }
+  padding: 0; z-index: 60; place-items: center; }
 .nav-toggle .material-symbols-outlined { font-size: 1.35rem; color: var(--color-gray-800); }
 
 /* Buttons */
@@ -431,14 +431,14 @@ label { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c
 .req { color: var(--color-accent-rose); }
 
 input, select, textarea { width: 100%; padding: var(--space-3) var(--space-4); font-size: var(--fs-base); font-family: inherit; color: var(--color-gray-900); background: var(--color-gray-50); border: 1px solid var(--color-gray-200); border-radius: var(--radius-sm); transition: border-color var(--transition), box-shadow var(--transition), background var(--transition); }
-input:focus, select:focus, textarea:focus { background: var(--color-white); border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%); outline: none; }
+input:focus, select:focus, textarea:focus { background: var(--color-white); border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent); outline: none; }
 textarea { resize: vertical; min-height: 100px; }
 select { cursor: pointer; }
 
 .form-note { font-size: var(--fs-sm); color: var(--color-text-soft); margin: var(--space-4) 0 0; }
 .form-message { margin-top: var(--space-4); padding: var(--space-4); border-radius: var(--radius-sm); font-size: var(--fs-sm); font-weight: var(--fw-medium); display: none; }
-.form-message.success { display: block; background: color-mix(in srgb, var(--color-accent-emerald) 12%); color: var(--color-accent-emerald); border: 1px solid color-mix(in srgb, var(--color-accent-emerald) 35%); }
-.form-message.error { display: block; background: color-mix(in srgb, var(--color-accent-rose) 12%); color: var(--color-accent-rose); border: 1px solid color-mix(in srgb, var(--color-accent-rose) 35%); }
+.form-message.success { display: block; background: color-mix(in srgb, var(--color-accent-emerald) 12%, transparent); color: var(--color-accent-emerald); border: 1px solid color-mix(in srgb, var(--color-accent-emerald) 35%, transparent); }
+.form-message.error { display: block; background: color-mix(in srgb, var(--color-accent-rose) 12%, transparent); color: var(--color-accent-rose); border: 1px solid color-mix(in srgb, var(--color-accent-rose) 35%, transparent); }
 
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-20); align-items: start; }
@@ -448,7 +448,7 @@ select { cursor: pointer; }
 .contact-icon { width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--color-gray-100); color: var(--color-primary); display: grid; place-items: center; font-size: 1.25rem; flex-shrink: 0; }
 .contact-item strong { display: block; font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--color-gray-900); }
 .contact-item p { margin: var(--space-1) 0 0; font-size: var(--fs-sm); color: var(--color-text-soft); }
-.contact-item a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, currentColor 40%); }
+.contact-item a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 
 .contact-social { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-gray-200); display: flex; align-items: center; gap: var(--space-3); }
 .contact-social span { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--color-gray-600); text-transform: uppercase; letter-spacing: 0.1em; }
@@ -461,17 +461,17 @@ select { cursor: pointer; }
 .map-pin::after { content: ""; position: absolute; top: 11px; left: 11px; width: 10px; height: 10px; background: var(--color-white); border-radius: 50%; }
 
 /* Footer */
-.site-footer { background: var(--color-gray-900); color: color-mix(in srgb, var(--color-white) 85%); padding: var(--space-24) 0 var(--space-12); }
+.site-footer { background: var(--color-gray-900); color: color-mix(in srgb, var(--color-white) 85%, transparent); padding: var(--space-24) 0 var(--space-12); }
 .footer-grid { display: grid; grid-template-columns: 260px repeat(2, 1fr); gap: var(--space-12); align-items: start; }
 .footer-brand .logo { color: var(--color-white); margin-bottom: var(--space-4); }
 .footer-brand .logo-name { color: var(--color-white); }
 .footer-brand .logo-sub { color: #38BDF8; }
-.footer-note { font-size: var(--fs-sm); color: color-mix(in srgb, var(--color-white) 60%); line-height: 1.5; margin: 0; }
+.footer-note { font-size: var(--fs-sm); color: color-mix(in srgb, var(--color-white) 60%, transparent); line-height: 1.5; margin: 0; }
 .footer-links strong { display: block; color: var(--color-white); font-size: var(--fs-sm); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: var(--space-4); }
-.footer-col a { display: block; font-size: var(--fs-sm); color: color-mix(in srgb, var(--color-white) 70%); padding: var(--space-1) 0; transition: color var(--transition); }
+.footer-col a { display: block; font-size: var(--fs-sm); color: color-mix(in srgb, var(--color-white) 70%, transparent); padding: var(--space-1) 0; transition: color var(--transition); }
 .footer-col a:hover { color: #38BDF8; }
-.footer-bottom { margin-top: var(--space-16); padding-top: var(--space-12); border-top: 1px solid color-mix(in srgb, var(--color-white) 15%); display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--fs-xs); color: color-mix(in srgb, var(--color-white) 55%); }
-.footer-terms a { color: color-mix(in srgb, var(--color-white) 70%); text-decoration: underline; text-underline-offset: 2px; }
+.footer-bottom { margin-top: var(--space-16); padding-top: var(--space-12); border-top: 1px solid color-mix(in srgb, var(--color-white) 15%, transparent); display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--fs-xs); color: color-mix(in srgb, var(--color-white) 55%, transparent); }
+.footer-terms a { color: color-mix(in srgb, var(--color-white) 70%, transparent); text-decoration: underline; text-underline-offset: 2px; }
 
 /* Responsive */
 @media (max-width: 900px) {
@@ -502,3 +502,7 @@ select { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Fixes */
+.hero-grid { grid-template-columns: 1fr; }
+.form-message.error { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }

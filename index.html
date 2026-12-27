@@ -74,14 +74,9 @@
           </a>
         </div>
         <div class="hero-stats reveal">
-          <div class="stat"><span class="stat-value counter" data-target="24">0</span><span class="stat-label">Hours open, daily</span></div>
-          <div class="stat"><span class="stat-value counter" data-target="5">0</span><span class="stat-label">Specialities</span></div>
-          <div class="stat"><span class="stat-value counter" data-target="1">0</span><span class="stat-label">Lead Doctor</span></div>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-image-wrap">
-          <img src="https://images.unsplash.com/photo-1551085887-df862348794c?w=800&q=80" alt="Prima Care Hospital building" class="hero-image" onerror="this.style.display='none'; var d=this.parentElement; var c=document.createElement('div'); c.className='doctor-placeholder'; c.style.background='var(--color-primary)'; c.style.width='100%'; c.style.height='100%'; c.style.display='flex'; c.style.alignItems='center'; c.style.justifyContent='center'; c.style.color='#fff'; c.style.fontWeight='bold'; c.style.fontSize='1.5rem'; c.textContent='PCH'; d.appendChild(c);">
+          <div class="stat"><span class="stat-value">24</span><span class="stat-label">Hours open, daily</span></div>
+          <div class="stat"><span class="stat-value">5</span><span class="stat-label">Specialities</span></div>
+          <div class="stat"><span class="stat-value">1</span><span class="stat-label">Lead Doctor</span></div>
         </div>
       </div>
     </div>
@@ -113,7 +108,7 @@
           <span class="qa-icon material-symbols-outlined">person</span>
           <div class="qa-info">
             <span class="qa-title">Find a doctor</span>
-            <span class="qa-sub">Meet our specialists</span>
+            <span class="qa-sub">Meet our lead doctor</span>
           </div>
         </a>
         <a href="#contact" class="qa-card qa-directions reveal" aria-label="Get directions">
@@ -123,18 +118,6 @@
             <span class="qa-sub">Tilak Nagar, Sambhajinagar</span>
           </div>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- STATS (Rainbow + KFSHRC pattern) -->
-  <section class="stats bg-alt" aria-labelledby="stats-heading">
-    <div class="container">
-      <div class="stats-grid reveal">
-        <div class="stat-card"><div class="stat-value counter" data-target="4">0</div><div class="stat-label">Doctors on panel</div></div>
-        <div class="stat-card"><div class="stat-value counter" data-target="2000">0</div><div class="stat-label">Patients treated</div></div>
-        <div class="stat-card"><div class="stat-value counter" data-target="5">0</span><div class="stat-label">Specialities</div></div>
-        <div class="stat-card"><div class="stat-value counter" data-target="24">0</div><div class="stat-label">Hours service</div></div>
       </div>
     </div>
   </section>
@@ -214,10 +197,17 @@
       <div class="section-header reveal">
         <span class="section-kicker">Meet the team</span>
         <h2 class="section-heading" id="doctors-heading">Our doctors</h2>
-        <p class="section-lead">Experienced specialists you can rely on.</p>
+        <p class="section-lead">Meet our lead doctor.</p>
       </div>
       <div class="doctors-grid" id="doctors-grid">
-        <!-- injected by JS -->
+        <article class="doctor-card" aria-labelledby="doc-chole">
+          <div class="doctor-body">
+            <h3 id="doc-chole">Dr. Bhagirath Chole</h3>
+            <p class="doctor-role">Operator &amp; Lead Doctor</p>
+            <p class="doctor-bio">Leading Prima Care Hospital since May 2022.</p>
+            <a href="#appointment" class="btn btn-outline btn-sm">Request appointment</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -279,7 +269,7 @@
           <p class="form-note">By submitting this form you are <strong>requesting</strong> an appointment. It is confirmed only when our team calls you back.</p>
           <button type="submit" class="btn btn-primary btn-full" id="appt-submit">
             <span class="btn-text">Send request</span>
-            <span class="btn-loading" aria-hidden="true">Sending&#8230;</span>
+            
           </button>
           <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
         </form>
@@ -323,17 +313,9 @@
             </div>
           </div>
         </div>
-        <div class="contact-social">
-          <span>Follow us</span>
-          <a href="#" aria-label="Facebook"><span class="material-symbols-outlined">facebook</span></a>
-          <a href="#" aria-label="Instagram"><span class="material-symbols-outlined">camera_alt</span></a>
-          <a href="#" aria-label="WhatsApp"><span class="material-symbols-outlined">message</span></a>
-        </div>
       </div>
-      <div class="contact-map-wrap reveal">
-        <div class="contact-map" aria-label="Map of Prima Care Hospital location" role="img">
-          <div class="map-pin"></div>
-        </div>
+      <div class="reveal">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Prima+Care+Hospital+Shivshankar+Colony+Chhatrapati+Sambhajinagar" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
     </div>
   </section>
@@ -366,7 +348,6 @@
     </div>
     <div class="footer-bottom reveal">
       <p>&copy; <span id="year"></span> Prima Care Hospital. Chhatrapati Sambhajinagar (Aurangabad), Maharashtra 431005.</p>
-      <p class="footer-terms"><a href="#">Privacy</a> &#8226; <a href="#">Terms</a></p>
     </div>
   </div>
 </footer>
