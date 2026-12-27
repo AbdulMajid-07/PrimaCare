@@ -506,3 +506,68 @@ select { cursor: pointer; }
 /* Fixes */
 .hero-grid { grid-template-columns: 1fr; }
 .form-message.error { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* Images, logo, animation */
+.logo-img { width: 42px; height: 42px; }
+.art { width: 100%; height: auto; border-radius: 20px; display: block; }
+@media (min-width: 901px) { .hero-grid { grid-template-columns: 1.1fr 0.9fr; align-items: center; } }
+.doc-pic { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; position: relative; z-index: 1; }
+.service-card, .qa-card { transition: transform .3s, box-shadow .3s; }
+.service-card.visible:hover, .qa-card.visible:hover { transform: translateY(-8px); }
+@keyframes float { 50% { transform: translateY(-12px); } }
+.float { animation: float 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+.doctors-grid.solo { grid-template-columns: minmax(0, 420px); justify-content: center; }
+
+/* Collapse menu before it can collide with the logo */
+@media (max-width: 1150px) {
+  .header-actions { display: none; }
+  .nav-toggle { display: grid; }
+  .main-nav {
+    position: fixed; inset: 0 0 0 auto; width: 260px; background: var(--color-white);
+    border-left: 1px solid var(--color-gray-200); transform: translateX(100%); transition: transform var(--transition);
+    padding: var(--space-6) var(--space-5); z-index: 70;
+  }
+  .main-nav.open { transform: translateX(0); }
+  .nav-list { flex-direction: column; gap: 0; }
+  .main-nav li { border-bottom: 1px solid var(--color-gray-100); }
+  .main-nav a { display: block; padding: var(--space-4) 0; font-size: var(--fs-base); }
+}
+.logo { flex-shrink: 0; margin-right: 24px; } .logo-name { white-space: nowrap; }
+
+/* More motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.hero-content > * { animation: rise .7s ease both; }
+.hero-content > :nth-child(2) { animation-delay: .12s; }
+.hero-content > :nth-child(3) { animation-delay: .24s; }
+.hero-content > :nth-child(n+4) { animation-delay: .36s; }
+@keyframes beat { 15% { transform: scale(1.12); } 30% { transform: scale(1); } }
+.logo-img { animation: beat 2.4s ease-in-out infinite; }
+.service-icon { transition: transform .3s; }
+.service-card:hover .service-icon { transform: scale(1.15) rotate(-6deg); }
+.btn { transition: transform .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .hero-content > *, .logo-img { animation: none; } }
+@media (min-width: 1151px) { .main-nav a { padding-left: 8px; padding-right: 8px; } .header-actions { margin-left: 12px; gap: 8px; } .header-actions .btn { min-width: 0; padding-left: 14px; padding-right: 14px; white-space: nowrap; } }
+
+/* Two-line headline, blended hero */
+.hero-heading { font-size: clamp(1.5rem, 7vw, 2.6rem); }
+.hero-heading br + span, .hero-heading { white-space: nowrap; }
+@media (min-width: 901px) { .hero-heading { font-size: clamp(2.2rem, 3.8vw, 3.2rem); } }
+.hero { background: linear-gradient(to left, #99f6e4 0%, #cffafe 35%, #ffffff 80%); }
+.hero-bg { display: none; }
+.hero .art { border: 0; border-radius: 0; box-shadow: none; background: none; }
+@media (min-width: 901px) { .hero-grid { align-items: start; } .hero .art { margin-top: -20px; } }
+
+/* Patient guide and FAQs */
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.guide-card { background: var(--color-white); border: 1px solid var(--color-gray-200); border-top: 4px solid var(--color-primary); border-radius: var(--radius); padding: 24px; }
+.guide-card ul { list-style: disc; padding-left: 20px; } .guide-card li { margin-top: 10px; }
+.faq { max-width: 760px; }
+.faq details { background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-sm); padding: 16px 20px; margin-bottom: 12px; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq details p { margin: 12px 0 0; }
+
+/* Real photos */
+.hero .art { -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 112%); mask-image: radial-gradient(closest-side, #000 82%, transparent 112%); }
+.doc-pic[src$="dr-chole.jpg"] { object-position: top; background: #fff; aspect-ratio: 1; }
